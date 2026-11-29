@@ -6,13 +6,12 @@ use App\Entity\Booking;
 use App\Form\BookingType;
 use App\Repository\BookingRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/bookings', name: 'booking_')]
-class BookingController extends AbstractController
+class BookingController extends CrudController
 {
     private const VIEW = [
         'title' => 'Бронювання',
@@ -21,9 +20,9 @@ class BookingController extends AbstractController
     ];
 
     #[Route('', name: 'index', methods: ['GET'])]
-    public function index(BookingRepository $repository): Response
+    public function index(Request $request, BookingRepository $repository): Response
     {
-        return $this->render('crud/index.html.twig', self::VIEW + ['items' => $repository->findAll()]);
+        return $this->listing($request, $repository, self::VIEW);
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]

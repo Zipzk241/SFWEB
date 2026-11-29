@@ -42,9 +42,9 @@ class BookingController extends Controller
     }
 
     // Read: список
-    public function index()
+    public function index(Request $request)
     {
-        return view('crud.index', self::VIEW + ['items' => Booking::with(['client', 'room.roomType'])->get()]);
+        return $this->listing($request, Booking::class, ['client', 'room.roomType'], self::VIEW);
     }
 
     // Create: форма

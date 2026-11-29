@@ -6,13 +6,12 @@ use App\Entity\Payment;
 use App\Form\PaymentType;
 use App\Repository\PaymentRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/payments', name: 'payment_')]
-class PaymentController extends AbstractController
+class PaymentController extends CrudController
 {
     private const VIEW = [
         'title' => 'Оплати',
@@ -21,9 +20,9 @@ class PaymentController extends AbstractController
     ];
 
     #[Route('', name: 'index', methods: ['GET'])]
-    public function index(PaymentRepository $repository): Response
+    public function index(Request $request, PaymentRepository $repository): Response
     {
-        return $this->render('crud/index.html.twig', self::VIEW + ['items' => $repository->findAll()]);
+        return $this->listing($request, $repository, self::VIEW);
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]

@@ -5,6 +5,19 @@
 
     <p><a href="{{ path(prefix ~ 'new') }}">+ Додати</a></p>
 
+    <form method="get">
+        {% for filter in filters %}
+            <input name="{{ filter }}" placeholder="{{ filter }}" value="{{ app.request.query.get(filter) }}" size="10">
+        {% endfor %}
+        <select name="itemsPerPage">
+            {% for n in [5, 10, 20, 50] %}
+                <option value="{{ n }}" {{ perPage == n ? 'selected' }}>{{ n }}</option>
+            {% endfor %}
+        </select>
+        <button>Фільтрувати</button>
+        <a href="{{ path(prefix ~ 'index') }}">Скинути</a>
+    </form>
+
     <table border="1" cellpadding="6">
         <thead>
             <tr>
@@ -28,4 +41,10 @@
         {% endfor %}
         </tbody>
     </table>
+
+    <p>
+        {% for p in 1..pages %}
+            {% if p == page %}<b>{{ p }}</b>{% else %}<a href="{{ path(prefix ~ 'index', app.request.query.all|merge({page: p})) }}">{{ p }}</a>{% endif %}
+        {% endfor %}
+    </p>
 {% endblock %}

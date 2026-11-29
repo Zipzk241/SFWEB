@@ -6,13 +6,12 @@ use App\Entity\Room;
 use App\Form\RoomFormType;
 use App\Repository\RoomRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/rooms', name: 'room_')]
-class RoomController extends AbstractController
+class RoomController extends CrudController
 {
     private const VIEW = [
         'title' => 'Номери',
@@ -21,9 +20,9 @@ class RoomController extends AbstractController
     ];
 
     #[Route('', name: 'index', methods: ['GET'])]
-    public function index(RoomRepository $repository): Response
+    public function index(Request $request, RoomRepository $repository): Response
     {
-        return $this->render('crud/index.html.twig', self::VIEW + ['items' => $repository->findAll()]);
+        return $this->listing($request, $repository, self::VIEW);
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]

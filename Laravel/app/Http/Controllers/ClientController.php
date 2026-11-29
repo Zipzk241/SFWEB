@@ -35,9 +35,9 @@ class ClientController extends Controller
     }
 
     // Read: список
-    public function index()
+    public function index(Request $request)
     {
-        return view('crud.index', self::VIEW + ['items' => Client::all()]);
+        return $this->listing($request, Client::class, [], self::VIEW);
     }
 
     // Create: форма
