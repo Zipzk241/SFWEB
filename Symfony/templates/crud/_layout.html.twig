@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} — Готель{% endblock %}
+
+{% block body %}
+    <nav>
+        <a href="{{ path('room_type_index') }}">Типи номерів</a> |
+        <a href="{{ path('room_index') }}">Номери</a> |
+        <a href="{{ path('client_index') }}">Клієнти</a> |
+        <a href="{{ path('booking_index') }}">Бронювання</a> |
+        <a href="{{ path('payment_index') }}">Оплати</a>
+    </nav>
+    <hr>
+
+    {% block content %}{% endblock %}
+{% endblock %}

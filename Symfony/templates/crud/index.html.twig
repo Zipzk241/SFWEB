@@ -1,0 +1,31 @@
+{% extends 'crud/_layout.html.twig' %}
+
+{% block content %}
+    <h1>{{ title }}</h1>
+
+    <p><a href="{{ path(prefix ~ 'new') }}">+ Додати</a></p>
+
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr>
+                {% for label in columns %}<th>{{ label }}</th>{% endfor %}
+                <th>Дії</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for item in items %}
+            <tr>
+                {% for column in columns|keys %}
+                    <td>{{ include('crud/_value.html.twig') }}</td>
+                {% endfor %}
+                <td>
+                    <a href="{{ path(prefix ~ 'show', {id: item.id}) }}">переглянути</a>
+                    <a href="{{ path(prefix ~ 'edit', {id: item.id}) }}">редагувати</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="{{ columns|length + 1 }}">Записів немає</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
