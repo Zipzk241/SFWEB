@@ -12,6 +12,9 @@
         <a href="{{ route('bookings.index') }}">Бронювання</a> |
         <a href="{{ route('payments.index') }}">Оплати</a>
     </nav>
+    @if (request()->attributes->get('role'))
+        <p>{{ request()->attributes->get('email') }} ({{ request()->attributes->get('role') }}) | <a href="{{ route('logout') }}">Вийти</a></p>
+    @endif
     <hr>
 
     @if ($errors->any())

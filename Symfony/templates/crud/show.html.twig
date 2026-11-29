@@ -9,7 +9,7 @@
         {% endfor %}
     </table>
 
-    <p><a href="{{ path(prefix ~ 'edit', {id: item.id}) }}">Редагувати</a></p>
-    {{ include('crud/_delete_form.html.twig') }}
+    {% if is_granted('ROLE_MANAGER') %}<p><a href="{{ path(prefix ~ 'edit', {id: item.id}) }}">Редагувати</a></p>{% endif %}
+    {% if is_granted('ROLE_ADMIN') %}{{ include('crud/_delete_form.html.twig') }}{% endif %}
     <p><a href="{{ path(prefix ~ 'index') }}">До списку</a></p>
 {% endblock %}

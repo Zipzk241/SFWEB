@@ -3,7 +3,9 @@
 @section('content')
     <h1>{{ $title }}</h1>
 
-    <p><a href="{{ route("$route.create") }}">+ Додати</a></p>
+    @if (in_array(request()->attributes->get('role'), ['manager', 'admin']))
+        <p><a href="{{ route("$route.create") }}">+ Додати</a></p>
+    @endif
 
     <form method="get">
         @foreach ($filters as $filter)
@@ -33,7 +35,9 @@
                 @endforeach
                 <td>
                     <a href="{{ route("$route.show", $item) }}">переглянути</a>
-                    <a href="{{ route("$route.edit", $item) }}">редагувати</a>
+                    @if (in_array(request()->attributes->get('role'), ['manager', 'admin']))
+                        <a href="{{ route("$route.edit", $item) }}">редагувати</a>
+                    @endif
                 </td>
             </tr>
         @empty

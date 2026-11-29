@@ -10,6 +10,7 @@
         <a href="{{ path('booking_index') }}">Бронювання</a> |
         <a href="{{ path('payment_index') }}">Оплати</a>
     </nav>
+    <p>{{ app.user.userIdentifier }} ({{ app.user.role }}) | <a href="{{ path('logout') }}">Вийти</a></p>
     <hr>
 
     {% block content %}{% endblock %}

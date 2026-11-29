@@ -3,7 +3,7 @@
 {% block content %}
     <h1>{{ title }}</h1>
 
-    <p><a href="{{ path(prefix ~ 'new') }}">+ Додати</a></p>
+    {% if is_granted('ROLE_MANAGER') %}<p><a href="{{ path(prefix ~ 'new') }}">+ Додати</a></p>{% endif %}
 
     <form method="get">
         {% for filter in filters %}
@@ -33,7 +33,7 @@
                 {% endfor %}
                 <td>
                     <a href="{{ path(prefix ~ 'show', {id: item.id}) }}">переглянути</a>
-                    <a href="{{ path(prefix ~ 'edit', {id: item.id}) }}">редагувати</a>
+                    {% if is_granted('ROLE_MANAGER') %}<a href="{{ path(prefix ~ 'edit', {id: item.id}) }}">редагувати</a>{% endif %}
                 </td>
             </tr>
         {% else %}
