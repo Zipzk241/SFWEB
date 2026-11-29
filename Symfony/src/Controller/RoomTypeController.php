@@ -6,13 +6,12 @@ use App\Entity\RoomType;
 use App\Form\RoomTypeType;
 use App\Repository\RoomTypeRepository;
 use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/room-types', name: 'room_type_')]
-class RoomTypeController extends AbstractController
+class RoomTypeController extends CrudController
 {
     private const VIEW = [
         'title' => 'Типи номерів',
@@ -21,9 +20,9 @@ class RoomTypeController extends AbstractController
     ];
 
     #[Route('', name: 'index', methods: ['GET'])]
-    public function index(RoomTypeRepository $repository): Response
+    public function index(Request $request, RoomTypeRepository $repository): Response
     {
-        return $this->render('crud/index.html.twig', self::VIEW + ['items' => $repository->findAll()]);
+        return $this->listing($request, $repository, self::VIEW);
     }
 
     #[Route('/new', name: 'new', methods: ['GET', 'POST'])]

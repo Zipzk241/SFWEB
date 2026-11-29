@@ -5,6 +5,19 @@
 
     <p><a href="{{ route("$route.create") }}">+ Додати</a></p>
 
+    <form method="get">
+        @foreach ($filters as $filter)
+            <input name="{{ $filter }}" placeholder="{{ $filter }}" value="{{ request($filter) }}" size="10">
+        @endforeach
+        <select name="itemsPerPage">
+            @foreach ([5, 10, 20, 50] as $n)
+                <option value="{{ $n }}" @selected($perPage == $n)>{{ $n }}</option>
+            @endforeach
+        </select>
+        <button>Фільтрувати</button>
+        <a href="{{ route("$route.index") }}">Скинути</a>
+    </form>
+
     <table border="1" cellpadding="6">
         <thead>
             <tr>
@@ -28,4 +41,6 @@
         @endforelse
         </tbody>
     </table>
+
+    {{ $items->links() }}
 @endsection

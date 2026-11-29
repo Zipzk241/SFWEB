@@ -38,9 +38,9 @@ class PaymentController extends Controller
     }
 
     // Read: список
-    public function index()
+    public function index(Request $request)
     {
-        return view('crud.index', self::VIEW + ['items' => Payment::with(['booking.client', 'booking.room.roomType'])->get()]);
+        return $this->listing($request, Payment::class, ['booking.client', 'booking.room.roomType'], self::VIEW);
     }
 
     // Create: форма

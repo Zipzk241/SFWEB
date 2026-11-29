@@ -31,9 +31,9 @@ class RoomTypeController extends Controller
     }
 
     // Read: список
-    public function index()
+    public function index(Request $request)
     {
-        return view('crud.index', self::VIEW + ['items' => RoomType::all()]);
+        return $this->listing($request, RoomType::class, [], self::VIEW);
     }
 
     // Create: форма
