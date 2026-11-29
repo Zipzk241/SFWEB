@@ -1,0 +1,4 @@
+<form method="post" action="{{ path(prefix ~ 'delete', {id: item.id}) }}" onsubmit="return confirm('Видалити запис?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ item.id) }}">
+    <button>Видалити</button>
+</form>

@@ -1,0 +1,15 @@
+{% extends 'crud/_layout.html.twig' %}
+
+{% block content %}
+    <h1>{{ title }}: #{{ item.id }}</h1>
+
+    <table border="1" cellpadding="6">
+        {% for column, label in columns %}
+            <tr><th>{{ label }}</th><td>{{ include('crud/_value.html.twig') }}</td></tr>
+        {% endfor %}
+    </table>
+
+    <p><a href="{{ path(prefix ~ 'edit', {id: item.id}) }}">Редагувати</a></p>
+    {{ include('crud/_delete_form.html.twig') }}
+    <p><a href="{{ path(prefix ~ 'index') }}">До списку</a></p>
+{% endblock %}
