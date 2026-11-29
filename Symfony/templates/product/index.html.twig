@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Товари{% endblock %}
+
+{% block body %}
+    <h1>Товари</h1>
+
+    <table border="1" cellpadding="6">
+        <thead>
+            <tr><th>Id</th><th>Назва</th><th>Ціна</th><th>Дії</th></tr>
+        </thead>
+        <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.price }}</td>
+                <td>
+                    <a href="{{ path('app_product_show', {'id': product.id}) }}">переглянути</a>
+                    <a href="{{ path('app_product_edit', {'id': product.id}) }}">редагувати</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">Записів немає</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{{ path('app_product_new') }}">Створити новий</a></p>
+{% endblock %}
