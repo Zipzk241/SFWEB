@@ -9,7 +9,11 @@
         @endforeach
     </table>
 
-    <p><a href="{{ route("$route.edit", $item) }}">Редагувати</a></p>
-    @include('crud._delete')
+    @if (in_array(request()->attributes->get('role'), ['manager', 'admin']))
+        <p><a href="{{ route("$route.edit", $item) }}">Редагувати</a></p>
+    @endif
+    @if (request()->attributes->get('role') == 'admin')
+        @include('crud._delete')
+    @endif
     <p><a href="{{ route("$route.index") }}">До списку</a></p>
 @endsection
